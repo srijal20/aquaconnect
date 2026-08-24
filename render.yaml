@@ -1,0 +1,22 @@
+# Render "Blueprint" — lets you deploy with New > Blueprint in the Render
+# dashboard, pointed at this repo, instead of configuring everything by
+# hand. See README "Deploying to production" for the manual-setup steps too.
+services:
+  - type: web
+    name: aquaconnect
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /app/server/data/aquaconnect.db
+    disk:
+      name: aquaconnect-data
+      mountPath: /app/server/data
+      sizeGB: 1

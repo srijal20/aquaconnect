@@ -1,0 +1,18 @@
+# For local testing of the production Docker image only.
+# Usage: docker compose up --build
+# Then run the seed once, in a second terminal:
+#   docker compose exec app node db/seed.js
+services:
+  app:
+    build: .
+    ports:
+      - '4000:4000'
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: local-docker-test-secret-change-me
+      PORT: '4000'
+    volumes:
+      - aquaconnect_data:/app/server/data
+
+volumes:
+  aquaconnect_data:
